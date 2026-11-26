@@ -10,7 +10,7 @@ its side (`.phone.wide`, a 780×360 loop), as Shadow Walk's card has. When a gam
 Store buttons are App Store campaign links, so App Store Connect (App Analytics, Acquisition, Campaigns) counts the
 downloads that came from the site: `https://apps.apple.com/app/apple-store/id<app id>?pt=128585058&ct=site&mt=8`
 (`pt` is the studio's provider id, `ct` the source; in HTML the `&` is written `&amp;`). The same link with
-`ct=youtube`, `ct=instagram` or `ct=tiktok` goes in those profiles.
+`ct=youtube` or `ct=instagram` goes in those profiles (the studio left TikTok on 26.11.2026).
 
 A game that is also on Google Play gets a second button, `.btn.play`, linking to its store page with
 `&referrer=utm_source%3Dsite`, so the Play Console's acquisition report shows the site as the source.
