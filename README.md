@@ -14,3 +14,9 @@ downloads that came from the site: `https://apps.apple.com/app/apple-store/id<ap
 
 A game that is also on Google Play gets a second button, `.btn.play`, linking to its store page with
 `&referrer=utm_source%3Dsite`, so the Play Console's acquisition report shows the site as the source.
+
+The page speaks 14 languages. The English is `index.html` itself; the 13 others are `assets/i18n.js`, one entry per
+`data-i18n` mark of the page (`data-i18n-html` for a line with markup in it, `data-i18n-of` for "{0} privacy"). The
+picker in the bar keeps the visitor's choice in the browser; with none, the page follows the browser's own languages,
+and Russian or Belarusian gives English (a studio rule). Google Play links get `&hl=` for the language; the App Store
+follows the visitor's own settings. A new line of text needs its mark and its 13 translations, or it stays English.

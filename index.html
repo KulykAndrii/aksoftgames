@@ -71,6 +71,18 @@
     .bar nav { display: flex; gap: 6px; }
     .bar nav a { font: 700 14px var(--head); text-decoration: none; color: var(--soft); padding: 8px 14px; border-radius: 999px; transition: color .2s, background .2s; }
     .bar nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    .bar .tools { display: flex; align-items: center; gap: 10px; }
+
+    /* ---- The language picker: a globe and the language's own name ---- */
+    .lang { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      color: var(--soft); background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer;
+      transition: color .2s, box-shadow .2s; }
+    .lang:hover, .lang:focus-within { color: var(--text); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+    .lang svg { width: 17px; height: 17px; flex: none; }
+    .lang select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: inherit; cursor: pointer;
+      font: 700 14px var(--head); max-width: 9.5em; text-overflow: ellipsis; }
+    .lang select:focus { outline: none; }
+    .lang option { color: #111; background: #fff; }
 
     /* ---- Hero ---- */
     .hero { position: relative; padding: 96px 0 72px; text-align: center; }
@@ -183,6 +195,8 @@
     footer a { color: var(--soft); text-underline-offset: 3px; }
     footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
 
+    :lang(ja), :lang(ko), :lang(zh) { --head: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
     @media (max-width: 760px) {
       .bar nav a:not(:last-child) { display: none; }
       .hero { padding: 64px 0 48px; }
@@ -192,6 +206,10 @@
       .game.shadow, .game.shadow:nth-child(even) { grid-template-columns: 1fr; }
       .phone.wide { max-width: 100%; }
       .follow { grid-template-columns: 1fr; }
+    }
+    /* On a phone the bar holds the studio's mark and the language picker; the sections are a scroll away. */
+    @media (max-width: 520px) {
+      .bar nav { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -206,11 +224,23 @@
       <span class="tile" aria-hidden="true">ak</span>
       <span class="wordmark"><b>a.k.soft</b><small>GAMES</small></span>
     </a>
+    <div class="tools">
     <nav aria-label="Sections">
-      <a href="#games">Games</a>
-      <a href="#follow">Follow</a>
-      <a href="#contact">Contact</a>
+      <a href="#games" data-i18n="nav.games">Games</a>
+      <a href="#follow" data-i18n="nav.follow">Follow</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.8" ry="9"/><path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8"/></svg>
+      <select id="lang" aria-label="Language" data-i18n-label="lang">
+        <option value="en">English</option><option value="uk">Українська</option><option value="es">Español</option>
+        <option value="pt">Português</option><option value="de">Deutsch</option><option value="fr">Français</option>
+        <option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option>
+        <option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="tr">Türkçe</option>
+        <option value="pl">Polski</option><option value="id">Bahasa Indonesia</option>
+      </select>
+    </label>
+    </div>
   </div>
 </header>
 
@@ -222,11 +252,11 @@
         <span class="tile">ak</span>
         <span class="wordmark"><b>a.k.soft</b><small>GAMES</small></span>
       </div>
-      <p class="tagline">Small games with <span>one big idea</span></p>
-      <p class="lead">A.K. Soft Games is a tiny indie studio making calm, clever games for iPhone, and now Android too. No timers, no pressure: each game is one idea, polished until it feels good in your hands.</p>
+      <p class="tagline" data-i18n-html="tagline">Small games with <span>one big idea</span></p>
+      <p class="lead" data-i18n="lead">A.K. Soft Games is a tiny indie studio making calm, clever games for iPhone, and now Android too. No timers, no pressure: each game is one idea, polished until it feels good in your hands.</p>
       <div class="ctas">
-        <a class="btn btn-brand" href="#games">See the games</a>
-        <a class="btn btn-ghost" href="#follow">Follow the studio</a>
+        <a class="btn btn-brand" href="#games" data-i18n="cta.games">See the games</a>
+        <a class="btn btn-ghost" href="#follow" data-i18n="cta.follow">Follow the studio</a>
       </div>
     </div>
   </section>
@@ -234,8 +264,8 @@
   <section id="games">
     <div class="wrap">
       <div class="section-head">
-        <h2>Our games</h2>
-        <p>Free to play. Ads appear only when you ask for a hint or a second chance, and they are child-safe for everyone.</p>
+        <h2 data-i18n="games.h2">Our games</h2>
+        <p data-i18n="games.p">Free to play. Ads appear only when you ask for a hint or a second chance, and they are child-safe for everyone.</p>
       </div>
 
       <div class="games">
@@ -245,15 +275,15 @@
           <div>
             <div class="head">
               <img src="assets/space-icon.png" alt="" width="68" height="68">
-              <div><h3>Space Adventure</h3><p class="kind">Meteor Dodge · arcade · iPhone and Android</p></div>
+              <div><h3>Space Adventure</h3><p class="kind" data-i18n="space.kind">Meteor Dodge · arcade · iPhone and Android</p></div>
             </div>
-            <p class="pitch">One thumb. One endless asteroid storm.</p>
-            <p class="about">Steer a neon ship through a storm that keeps getting faster. Grab shields and slow motion, chase your best score and unlock 16 ships, from Common to Legendary.</p>
-            <ul class="points"><li>16 ships</li><li>Missions and streaks</li><li>Game Center</li></ul>
+            <p class="pitch" data-i18n="space.pitch">One thumb. One endless asteroid storm.</p>
+            <p class="about" data-i18n="space.about">Steer a neon ship through a storm that keeps getting faster. Grab shields and slow motion, chase your best score and unlock 16 ships, from Common to Legendary.</p>
+            <ul class="points"><li data-i18n="space.p1">16 ships</li><li data-i18n="space.p2">Missions and streaks</li><li data-i18n="space.p3">Game Center</li></ul>
             <div class="actions">
-              <a class="btn store" href="https://apps.apple.com/app/apple-store/id6760046666?pt=128585058&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.37 1.94-3.5 2.03-3.56-1.1-1.62-2.83-1.84-3.44-1.86-1.46-.15-2.86.86-3.6.86-.75 0-1.89-.84-3.1-.82-1.6.02-3.07.93-3.89 2.36-1.66 2.88-.42 7.13 1.19 9.47.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.74 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.28-2.6 1.3-2.67-.03-.01-2.48-.95-2.5-3.81zM14.03 5.6c.65-.8 1.1-1.9.98-3-.94.04-2.09.63-2.77 1.42-.6.7-1.14 1.84-1 2.92 1.05.08 2.13-.54 2.79-1.34z"/></svg>Free on the App Store</a>
-              <a class="btn play" href="https://play.google.com/store/apps/details?id=com.kyluk.spaceadventure&amp;referrer=utm_source%3Dsite"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3 13.4 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.7 8.7-3.3 3.3 3.3 3.3 3.7-2.1c1-.6 1-1.8 0-2.4z"/><path fill="#ff3a44" d="M13.4 12 3.6 21.7c.3.2.8.2 1.2 0l11.9-6.4z"/><path fill="#00f076" d="M3.6 2.3 13.4 12l3.3-3.3L4.8 2.3c-.4-.2-.9-.2-1.2 0z"/></svg>Free on Google Play</a>
-              <a class="privacy" href="https://kulykandrii.github.io/space-adventure-privacy/">Privacy</a>
+              <a class="btn store" href="https://apps.apple.com/app/apple-store/id6760046666?pt=128585058&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.37 1.94-3.5 2.03-3.56-1.1-1.62-2.83-1.84-3.44-1.86-1.46-.15-2.86.86-3.6.86-.75 0-1.89-.84-3.1-.82-1.6.02-3.07.93-3.89 2.36-1.66 2.88-.42 7.13 1.19 9.47.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.74 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.28-2.6 1.3-2.67-.03-.01-2.48-.95-2.5-3.81zM14.03 5.6c.65-.8 1.1-1.9.98-3-.94.04-2.09.63-2.77 1.42-.6.7-1.14 1.84-1 2.92 1.05.08 2.13-.54 2.79-1.34z"/></svg><span data-i18n="appstore">Free on the App Store</span></a>
+              <a class="btn play" href="https://play.google.com/store/apps/details?id=com.kyluk.spaceadventure&amp;referrer=utm_source%3Dsite"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.3 13.4 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.7 8.7-3.3 3.3 3.3 3.3 3.7-2.1c1-.6 1-1.8 0-2.4z"/><path fill="#ff3a44" d="M13.4 12 3.6 21.7c.3.2.8.2 1.2 0l11.9-6.4z"/><path fill="#00f076" d="M3.6 2.3 13.4 12l3.3-3.3L4.8 2.3c-.4-.2-.9-.2-1.2 0z"/></svg><span data-i18n="play">Free on Google Play</span></a>
+              <a class="privacy" href="https://kulykandrii.github.io/space-adventure-privacy/" data-i18n="privacy">Privacy</a>
             </div>
           </div>
         </article>
@@ -263,14 +293,14 @@
           <div>
             <div class="head">
               <img src="assets/shadow-icon.png" alt="" width="68" height="68">
-              <div><h3>Shadow Walk</h3><p class="kind">Outrun the Light · puzzle platformer</p></div>
+              <div><h3>Shadow Walk</h3><p class="kind" data-i18n="shadow.kind">Outrun the Light · puzzle platformer</p></div>
             </div>
-            <p class="pitch">Walk on shadows. Mind the light.</p>
-            <p class="about">Pip is a little wooden puppet who is afraid of the spotlight. The toys' shadows on the wall are the only floor he has, and they slide as the light follows him: stand still and they settle under his feet, dash and they slip away.</p>
-            <ul class="points"><li>30 scenes in three acts</li><li>A new scene every day</li><li>No ads, no purchases</li></ul>
+            <p class="pitch" data-i18n="shadow.pitch">Walk on shadows. Mind the light.</p>
+            <p class="about" data-i18n="shadow.about">Pip is a little wooden puppet who is afraid of the spotlight. The toys' shadows on the wall are the only floor he has, and they slide as the light follows him: stand still and they settle under his feet, dash and they slip away.</p>
+            <ul class="points"><li data-i18n="shadow.p1">30 scenes in three acts</li><li data-i18n="shadow.p2">A new scene every day</li><li data-i18n="shadow.p3">No ads, no purchases</li></ul>
             <div class="actions">
-              <a class="btn store" href="https://apps.apple.com/app/apple-store/id6826827089?pt=128585058&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.37 1.94-3.5 2.03-3.56-1.1-1.62-2.83-1.84-3.44-1.86-1.46-.15-2.86.86-3.6.86-.75 0-1.89-.84-3.1-.82-1.6.02-3.07.93-3.89 2.36-1.66 2.88-.42 7.13 1.19 9.47.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.74 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.28-2.6 1.3-2.67-.03-.01-2.48-.95-2.5-3.81zM14.03 5.6c.65-.8 1.1-1.9.98-3-.94.04-2.09.63-2.77 1.42-.6.7-1.14 1.84-1 2.92 1.05.08 2.13-.54 2.79-1.34z"/></svg>Free on the App Store</a>
-              <a class="privacy" href="https://kulykandrii.github.io/shadow-walk-privacy/">Privacy</a>
+              <a class="btn store" href="https://apps.apple.com/app/apple-store/id6826827089?pt=128585058&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.37 1.94-3.5 2.03-3.56-1.1-1.62-2.83-1.84-3.44-1.86-1.46-.15-2.86.86-3.6.86-.75 0-1.89-.84-3.1-.82-1.6.02-3.07.93-3.89 2.36-1.66 2.88-.42 7.13 1.19 9.47.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.74 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.28-2.6 1.3-2.67-.03-.01-2.48-.95-2.5-3.81zM14.03 5.6c.65-.8 1.1-1.9.98-3-.94.04-2.09.63-2.77 1.42-.6.7-1.14 1.84-1 2.92 1.05.08 2.13-.54 2.79-1.34z"/></svg><span data-i18n="appstore">Free on the App Store</span></a>
+              <a class="privacy" href="https://kulykandrii.github.io/shadow-walk-privacy/" data-i18n="privacy">Privacy</a>
             </div>
           </div>
         </article>
@@ -280,14 +310,14 @@
           <div>
             <div class="head">
               <img src="assets/echo-icon.png" alt="" width="68" height="68">
-              <div><h3>Echo Climb</h3><p class="kind">Fall to Rise · puzzle platformer</p></div>
+              <div><h3>Echo Climb</h3><p class="kind" data-i18n="echo.kind">Fall to Rise · puzzle platformer</p></div>
             </div>
-            <p class="pitch">Every fall leaves a stone you can stand on.</p>
-            <p class="about">A little moon-white runner dashes on its own; you only tap to jump. Fall into lava and it cools into a bridge, freeze in a laser and your echo blocks the beam. The way up is built from your own falls.</p>
-            <ul class="points"><li>20 handmade levels</li><li>One tap</li><li>Moonlit and calm</li></ul>
+            <p class="pitch" data-i18n="echo.pitch">Every fall leaves a stone you can stand on.</p>
+            <p class="about" data-i18n="echo.about">A little moon-white runner dashes on its own; you only tap to jump. Fall into lava and it cools into a bridge, freeze in a laser and your echo blocks the beam. The way up is built from your own falls.</p>
+            <ul class="points"><li data-i18n="echo.p1">20 handmade levels</li><li data-i18n="echo.p2">One tap</li><li data-i18n="echo.p3">Moonlit and calm</li></ul>
             <div class="actions">
-              <a class="btn store" href="https://apps.apple.com/app/apple-store/id6825804278?pt=128585058&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.37 1.94-3.5 2.03-3.56-1.1-1.62-2.83-1.84-3.44-1.86-1.46-.15-2.86.86-3.6.86-.75 0-1.89-.84-3.1-.82-1.6.02-3.07.93-3.89 2.36-1.66 2.88-.42 7.13 1.19 9.47.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.74 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.28-2.6 1.3-2.67-.03-.01-2.48-.95-2.5-3.81zM14.03 5.6c.65-.8 1.1-1.9.98-3-.94.04-2.09.63-2.77 1.42-.6.7-1.14 1.84-1 2.92 1.05.08 2.13-.54 2.79-1.34z"/></svg>Free on the App Store</a>
-              <a class="privacy" href="https://kulykandrii.github.io/echo-climb-privacy/">Privacy</a>
+              <a class="btn store" href="https://apps.apple.com/app/apple-store/id6825804278?pt=128585058&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.37 1.94-3.5 2.03-3.56-1.1-1.62-2.83-1.84-3.44-1.86-1.46-.15-2.86.86-3.6.86-.75 0-1.89-.84-3.1-.82-1.6.02-3.07.93-3.89 2.36-1.66 2.88-.42 7.13 1.19 9.47.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.74 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.28-2.6 1.3-2.67-.03-.01-2.48-.95-2.5-3.81zM14.03 5.6c.65-.8 1.1-1.9.98-3-.94.04-2.09.63-2.77 1.42-.6.7-1.14 1.84-1 2.92 1.05.08 2.13-.54 2.79-1.34z"/></svg><span data-i18n="appstore">Free on the App Store</span></a>
+              <a class="privacy" href="https://kulykandrii.github.io/echo-climb-privacy/" data-i18n="privacy">Privacy</a>
             </div>
           </div>
         </article>
@@ -297,14 +327,14 @@
           <div>
             <div class="head">
               <img src="assets/pour-icon.png" alt="" width="68" height="68">
-              <div><h3>Pour &amp; Freeze</h3><p class="kind">Ice Puzzle · physics</p></div>
+              <div><h3>Pour &amp; Freeze</h3><p class="kind" data-i18n="pour.kind">Ice Puzzle · physics</p></div>
             </div>
-            <p class="pitch">Tap to pour. Tap to freeze. Fill every glass.</p>
-            <p class="about">Real liquid that splashes, pools and spills. Freeze the stream right where it is: ice plugs a leak, raises a dam and puts a lid on a full glass so the next colour can pour over it.</p>
-            <ul class="points"><li>Real flowing liquid</li><li>Three stars a level</li><li>Bright and gentle</li></ul>
+            <p class="pitch" data-i18n="pour.pitch">Tap to pour. Tap to freeze. Fill every glass.</p>
+            <p class="about" data-i18n="pour.about">Real liquid that splashes, pools and spills. Freeze the stream right where it is: ice plugs a leak, raises a dam and puts a lid on a full glass so the next colour can pour over it.</p>
+            <ul class="points"><li data-i18n="pour.p1">Real flowing liquid</li><li data-i18n="pour.p2">Three stars a level</li><li data-i18n="pour.p3">Bright and gentle</li></ul>
             <div class="actions">
-              <a class="btn store" href="https://apps.apple.com/app/apple-store/id6825825802?pt=128585058&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.37 1.94-3.5 2.03-3.56-1.1-1.62-2.83-1.84-3.44-1.86-1.46-.15-2.86.86-3.6.86-.75 0-1.89-.84-3.1-.82-1.6.02-3.07.93-3.89 2.36-1.66 2.88-.42 7.13 1.19 9.47.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.74 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.28-2.6 1.3-2.67-.03-.01-2.48-.95-2.5-3.81zM14.03 5.6c.65-.8 1.1-1.9.98-3-.94.04-2.09.63-2.77 1.42-.6.7-1.14 1.84-1 2.92 1.05.08 2.13-.54 2.79-1.34z"/></svg>Free on the App Store</a>
-              <a class="privacy" href="https://kulykandrii.github.io/pour-freeze-privacy/">Privacy</a>
+              <a class="btn store" href="https://apps.apple.com/app/apple-store/id6825825802?pt=128585058&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.37 1.94-3.5 2.03-3.56-1.1-1.62-2.83-1.84-3.44-1.86-1.46-.15-2.86.86-3.6.86-.75 0-1.89-.84-3.1-.82-1.6.02-3.07.93-3.89 2.36-1.66 2.88-.42 7.13 1.19 9.47.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.74 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.28-2.6 1.3-2.67-.03-.01-2.48-.95-2.5-3.81zM14.03 5.6c.65-.8 1.1-1.9.98-3-.94.04-2.09.63-2.77 1.42-.6.7-1.14 1.84-1 2.92 1.05.08 2.13-.54 2.79-1.34z"/></svg><span data-i18n="appstore">Free on the App Store</span></a>
+              <a class="privacy" href="https://kulykandrii.github.io/pour-freeze-privacy/" data-i18n="privacy">Privacy</a>
             </div>
           </div>
         </article>
@@ -314,14 +344,14 @@
           <div>
             <div class="head">
               <img src="assets/ricochet-icon.png" alt="" width="68" height="68">
-              <div><h3>Ricochet Pop</h3><p class="kind">Bank shots · comic puzzle</p></div>
+              <div><h3>Ricochet Pop</h3><p class="kind" data-i18n="ricochet.kind">Bank shots · comic puzzle</p></div>
             </div>
-            <p class="pitch">Bank the shot. Pop the picture.</p>
-            <p class="about">A pixel picture made of coloured blocks hangs over your cannon. Every shot pops its own colour and bounces off everything else, so the best shots go round the corner. Clear the picture before the shots run out.</p>
-            <ul class="points"><li>Pixel pictures</li><li>Trick shots</li><li>KA-POW!</li></ul>
+            <p class="pitch" data-i18n="ricochet.pitch">Bank the shot. Pop the picture.</p>
+            <p class="about" data-i18n="ricochet.about">A pixel picture made of coloured blocks hangs over your cannon. Every shot pops its own colour and bounces off everything else, so the best shots go round the corner. Clear the picture before the shots run out.</p>
+            <ul class="points"><li data-i18n="ricochet.p1">Pixel pictures</li><li data-i18n="ricochet.p2">Trick shots</li><li data-i18n="ricochet.p3">KA-POW!</li></ul>
             <div class="actions">
-              <a class="btn store" href="https://apps.apple.com/app/apple-store/id6826819394?pt=128585058&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.37 1.94-3.5 2.03-3.56-1.1-1.62-2.83-1.84-3.44-1.86-1.46-.15-2.86.86-3.6.86-.75 0-1.89-.84-3.1-.82-1.6.02-3.07.93-3.89 2.36-1.66 2.88-.42 7.13 1.19 9.47.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.74 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.28-2.6 1.3-2.67-.03-.01-2.48-.95-2.5-3.81zM14.03 5.6c.65-.8 1.1-1.9.98-3-.94.04-2.09.63-2.77 1.42-.6.7-1.14 1.84-1 2.92 1.05.08 2.13-.54 2.79-1.34z"/></svg>Free on the App Store</a>
-              <a class="privacy" href="https://kulykandrii.github.io/ricochet-pop-privacy/">Privacy</a>
+              <a class="btn store" href="https://apps.apple.com/app/apple-store/id6826819394?pt=128585058&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.37 1.94-3.5 2.03-3.56-1.1-1.62-2.83-1.84-3.44-1.86-1.46-.15-2.86.86-3.6.86-.75 0-1.89-.84-3.1-.82-1.6.02-3.07.93-3.89 2.36-1.66 2.88-.42 7.13 1.19 9.47.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.74 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.28-2.6 1.3-2.67-.03-.01-2.48-.95-2.5-3.81zM14.03 5.6c.65-.8 1.1-1.9.98-3-.94.04-2.09.63-2.77 1.42-.6.7-1.14 1.84-1 2.92 1.05.08 2.13-.54 2.79-1.34z"/></svg><span data-i18n="appstore">Free on the App Store</span></a>
+              <a class="privacy" href="https://kulykandrii.github.io/ricochet-pop-privacy/" data-i18n="privacy">Privacy</a>
             </div>
           </div>
         </article>
@@ -331,14 +361,14 @@
           <div>
             <div class="head">
               <img src="assets/domino-icon.png" alt="" width="68" height="68">
-              <div><h3>Domino Bells</h3><p class="kind">Chain reaction · music puzzle</p></div>
+              <div><h3>Domino Bells</h3><p class="kind" data-i18n="domino.kind">Chain reaction · music puzzle</p></div>
             </div>
-            <p class="pitch">Set the pieces. Ring the tune.</p>
-            <p class="about">Place dominoes, arrows and splitters, press GO and watch the chain run. Every bell must ring, in the order of the tune. Get the timing right and the board plays a melody.</p>
-            <ul class="points"><li>20 levels</li><li>A tune in every level</li><li>Warm wooden table</li></ul>
+            <p class="pitch" data-i18n="domino.pitch">Set the pieces. Ring the tune.</p>
+            <p class="about" data-i18n="domino.about">Place dominoes, arrows and splitters, press GO and watch the chain run. Every bell must ring, in the order of the tune. Get the timing right and the board plays a melody.</p>
+            <ul class="points"><li data-i18n="domino.p1">20 levels</li><li data-i18n="domino.p2">A tune in every level</li><li data-i18n="domino.p3">Warm wooden table</li></ul>
             <div class="actions">
-              <a class="btn store" href="https://apps.apple.com/app/apple-store/id6826819759?pt=128585058&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.37 1.94-3.5 2.03-3.56-1.1-1.62-2.83-1.84-3.44-1.86-1.46-.15-2.86.86-3.6.86-.75 0-1.89-.84-3.1-.82-1.6.02-3.07.93-3.89 2.36-1.66 2.88-.42 7.13 1.19 9.47.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.74 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.28-2.6 1.3-2.67-.03-.01-2.48-.95-2.5-3.81zM14.03 5.6c.65-.8 1.1-1.9.98-3-.94.04-2.09.63-2.77 1.42-.6.7-1.14 1.84-1 2.92 1.05.08 2.13-.54 2.79-1.34z"/></svg>Free on the App Store</a>
-              <a class="privacy" href="https://kulykandrii.github.io/domino-bells-privacy/">Privacy</a>
+              <a class="btn store" href="https://apps.apple.com/app/apple-store/id6826819759?pt=128585058&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.37 1.94-3.5 2.03-3.56-1.1-1.62-2.83-1.84-3.44-1.86-1.46-.15-2.86.86-3.6.86-.75 0-1.89-.84-3.1-.82-1.6.02-3.07.93-3.89 2.36-1.66 2.88-.42 7.13 1.19 9.47.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.74 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.28-2.6 1.3-2.67-.03-.01-2.48-.95-2.5-3.81zM14.03 5.6c.65-.8 1.1-1.9.98-3-.94.04-2.09.63-2.77 1.42-.6.7-1.14 1.84-1 2.92 1.05.08 2.13-.54 2.79-1.34z"/></svg><span data-i18n="appstore">Free on the App Store</span></a>
+              <a class="privacy" href="https://kulykandrii.github.io/domino-bells-privacy/" data-i18n="privacy">Privacy</a>
             </div>
           </div>
         </article>
@@ -350,8 +380,8 @@
   <section id="follow">
     <div class="wrap">
       <div class="section-head">
-        <h2>Follow the studio</h2>
-        <p>Short gameplay clips and new game prototypes every week. Tell us which one we should make next.</p>
+        <h2 data-i18n="follow.h2">Follow the studio</h2>
+        <p data-i18n="follow.p">Short gameplay clips and new game prototypes every week. Tell us which one we should make next.</p>
       </div>
       <div class="follow">
         <a class="social" href="https://www.youtube.com/@aksoftgames">
@@ -369,8 +399,8 @@
   <section id="contact">
     <div class="wrap">
       <div class="contact">
-        <h2>Say hello</h2>
-        <p>Ideas, bugs, a level you could not beat, or a game you wish someone would make: we read every message.</p>
+        <h2 data-i18n="contact.h2">Say hello</h2>
+        <p data-i18n="contact.p">Ideas, bugs, a level you could not beat, or a game you wish someone would make: we read every message.</p>
         <a class="btn btn-brand" href="mailto:kyluk5@gmail.com?subject=A.K.%20Soft%20Games">kyluk5@gmail.com</a>
       </div>
     </div>
@@ -381,15 +411,72 @@
   <div class="wrap">
     <span>© 2026 A.K. Soft Games · Andrii Kulyk</span>
     <nav aria-label="Privacy policies">
-      <a href="https://kulykandrii.github.io/space-adventure-privacy/">Space Adventure privacy</a>
-      <a href="https://kulykandrii.github.io/shadow-walk-privacy/">Shadow Walk privacy</a>
-      <a href="https://kulykandrii.github.io/echo-climb-privacy/">Echo Climb privacy</a>
-      <a href="https://kulykandrii.github.io/pour-freeze-privacy/">Pour &amp; Freeze privacy</a>
+      <a href="https://kulykandrii.github.io/space-adventure-privacy/" data-i18n-of="privacy.of" data-game="Space Adventure">Space Adventure privacy</a>
+      <a href="https://kulykandrii.github.io/shadow-walk-privacy/" data-i18n-of="privacy.of" data-game="Shadow Walk">Shadow Walk privacy</a>
+      <a href="https://kulykandrii.github.io/echo-climb-privacy/" data-i18n-of="privacy.of" data-game="Echo Climb">Echo Climb privacy</a>
+      <a href="https://kulykandrii.github.io/pour-freeze-privacy/" data-i18n-of="privacy.of" data-game="Pour &amp; Freeze">Pour &amp; Freeze privacy</a>
     </nav>
   </div>
 </footer>
 
+<script src="assets/i18n.js"></script>
 <script>
+  // The page's language: the visitor's pick (kept in this browser), else the browser's own, else English. The English is
+  // the page itself; the others come from assets/i18n.js. Russian and Belarusian are not offered (a studio rule): a
+  // browser set to either gets English.
+  (function () {
+    var T = window.I18N || {};
+    var picker = document.getElementById("lang");
+    var marked = document.querySelectorAll("[data-i18n], [data-i18n-html], [data-i18n-of]");
+    var english = [];
+    marked.forEach(function (el, i) { english[i] = el.innerHTML; });
+    // Google Play shows its page in the language it is asked for; the App Store follows the visitor's own settings.
+    var playLang = { "pt": "pt-BR", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW" };
+    var playLinks = document.querySelectorAll('a[href*="play.google.com"]');
+    var playHrefs = []; playLinks.forEach(function (a, i) { playHrefs[i] = a.getAttribute("href"); });
+
+    function browserLanguage() {
+      var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+      for (var i = 0; i < list.length; i++) {
+        var l = String(list[i] || "").toLowerCase();
+        var base = l.split("-")[0];
+        if (base === "ru" || base === "be") return "en";
+        if (base === "zh") return /hant|-tw|-hk|-mo/.test(l) ? "zh-Hant" : "zh-Hans";
+        if (base === "en") return "en";
+        if (T[base]) return base;
+      }
+      return "en";
+    }
+
+    function saved() {
+      try { var c = localStorage.getItem("lang"); return c === "en" || T[c] ? c : null; } catch (e) { return null; }
+    }
+
+    function apply(code) {
+      var t = code === "en" ? null : T[code];
+      document.documentElement.lang = code;
+      marked.forEach(function (el, i) {
+        var key = el.getAttribute("data-i18n") || el.getAttribute("data-i18n-html") || el.getAttribute("data-i18n-of");
+        var line = t && t[key];
+        if (!line) { el.innerHTML = english[i]; return; }
+        if (el.hasAttribute("data-i18n-of")) el.textContent = line.replace("{0}", el.getAttribute("data-game").replace("&amp;", "&"));
+        else if (el.hasAttribute("data-i18n-html")) el.innerHTML = line;
+        else el.textContent = line;
+      });
+      picker.value = code;
+      picker.setAttribute("aria-label", (t && t.lang) || "Language");
+      playLinks.forEach(function (a, i) {
+        a.setAttribute("href", playHrefs[i] + (code === "en" ? "" : "&hl=" + (playLang[code] || code)));
+      });
+    }
+
+    apply(saved() || browserLanguage());
+    picker.addEventListener("change", function () {
+      try { localStorage.setItem("lang", picker.value); } catch (e) {}
+      apply(picker.value);
+    });
+  })();
+
   // The clips play only while their card is on screen, and not at all for people who asked for less motion.
   (function () {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
