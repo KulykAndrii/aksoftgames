@@ -14,10 +14,12 @@
     font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
     -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
     -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
-  /* Shadow Walk is played sideways and laid out for 16:9 or wider: the window's full width, never taller than 16:9
-     (a squarer window gets bands above and below), and on a phone held upright a note to turn it. */
-  #game { position: fixed; left: 0; top: 50%; transform: translateY(-50%); width: 100%; display: block; outline: none;
-    height: min(100vh, calc(100vw * 9 / 16)); height: min(100dvh, calc(100vw * 9 / 16)); }
+  /* Shadow Walk is played sideways: held so, it fills the window, whatever its shape; a window taller than wide gets
+     the game at its full width in a 16:9 band, and on a phone held upright a note to turn it. */
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+  @media (orientation: portrait) {
+    #game { inset: auto; left: 0; top: 50%; transform: translateY(-50%); height: calc(100vw * 9 / 16); }
+  }
   #turn { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
     gap: 18px; text-align: center; padding: 0 32px; background: linear-gradient(170deg, #2a1620, #100c18 65%); font-size: 19px; line-height: 1.4; z-index: 2; }
   #turn svg { width: 72px; height: 72px; }
