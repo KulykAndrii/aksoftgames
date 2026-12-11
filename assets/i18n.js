@@ -3,6 +3,7 @@
 window.I18N = {
   uk: {
     "echo.android": "Тестувати на Android",
+    "echo.web": "Грати в браузері",
     "nav.games": "Ігри", "nav.follow": "Стежити", "nav.contact": "Контакти", "lang": "Мова",
     "tagline": "Маленькі ігри з <span>однією великою ідеєю</span>",
     "lead": "A.K. Soft Games — крихітна інді-студія, що робить спокійні й кмітливі ігри для iPhone, а тепер і для Android. Без таймерів і тиску: кожна гра — одна ідея, відшліфована, доки не ляже в руку.",
@@ -34,6 +35,7 @@ window.I18N = {
   },
   es: {
     "echo.android": "Pruébalo en Android",
+    "echo.web": "Jugar en el navegador",
     "nav.games": "Juegos", "nav.follow": "Síguenos", "nav.contact": "Contacto", "lang": "Idioma",
     "tagline": "Juegos pequeños con <span>una gran idea</span>",
     "lead": "A.K. Soft Games es un pequeño estudio indie que crea juegos tranquilos e ingeniosos para iPhone, y ahora también para Android. Sin cronómetros ni presión: cada juego es una idea, pulida hasta que se siente bien en tus manos.",
@@ -65,6 +67,7 @@ window.I18N = {
   },
   pt: {
     "echo.android": "Teste no Android",
+    "echo.web": "Jogar no navegador",
     "nav.games": "Jogos", "nav.follow": "Siga", "nav.contact": "Contato", "lang": "Idioma",
     "tagline": "Jogos pequenos com <span>uma grande ideia</span>",
     "lead": "A.K. Soft Games é um pequeno estúdio indie que faz jogos calmos e inteligentes para iPhone, e agora também para Android. Sem cronômetros, sem pressão: cada jogo é uma ideia, polida até ficar gostosa nas suas mãos.",
@@ -96,6 +99,7 @@ window.I18N = {
   },
   de: {
     "echo.android": "Auf Android testen",
+    "echo.web": "Im Browser spielen",
     "nav.games": "Spiele", "nav.follow": "Folgen", "nav.contact": "Kontakt", "lang": "Sprache",
     "tagline": "Kleine Spiele mit <span>einer großen Idee</span>",
     "lead": "A.K. Soft Games ist ein winziges Indie-Studio, das ruhige, clevere Spiele für das iPhone macht, und jetzt auch für Android. Keine Timer, kein Druck: Jedes Spiel ist eine Idee, so lange geschliffen, bis es sich gut in der Hand anfühlt.",
@@ -127,6 +131,7 @@ window.I18N = {
   },
   fr: {
     "echo.android": "Tester sur Android",
+    "echo.web": "Jouer dans le navigateur",
     "nav.games": "Jeux", "nav.follow": "Suivre", "nav.contact": "Contact", "lang": "Langue",
     "tagline": "De petits jeux avec <span>une grande idée</span>",
     "lead": "A.K. Soft Games est un tout petit studio indépendant qui crée des jeux calmes et astucieux pour iPhone, et désormais pour Android. Pas de chrono, pas de pression : chaque jeu est une idée, peaufinée jusqu’à ce qu’elle soit agréable en main.",
@@ -158,6 +163,7 @@ window.I18N = {
   },
   it: {
     "echo.android": "Provalo su Android",
+    "echo.web": "Gioca nel browser",
     "nav.games": "Giochi", "nav.follow": "Seguici", "nav.contact": "Contatti", "lang": "Lingua",
     "tagline": "Piccoli giochi con <span>una grande idea</span>",
     "lead": "A.K. Soft Games è un minuscolo studio indie che crea giochi calmi e ingegnosi per iPhone, e ora anche per Android. Niente timer, niente pressione: ogni gioco è un’idea, rifinita finché non è piacevole tra le mani.",
@@ -189,6 +195,7 @@ window.I18N = {
   },
   ja: {
     "echo.android": "Android でテスト",
+    "echo.web": "ブラウザでプレイ",
     "nav.games": "ゲーム", "nav.follow": "フォロー", "nav.contact": "お問い合わせ", "lang": "言語",
     "tagline": "小さなゲームに、<span>ひとつの大きなアイデア</span>",
     "lead": "A.K. Soft Gamesは、iPhone向け、そして今はAndroid向けにも、穏やかでひらめきのあるゲームを作る小さなインディースタジオです。タイマーもプレッシャーもなし。ひとつのゲームにひとつのアイデアを、手になじむまで磨き上げています。",
@@ -220,6 +227,7 @@ window.I18N = {
   },
   ko: {
     "echo.android": "Android에서 테스트",
+    "echo.web": "브라우저에서 플레이",
     "nav.games": "게임", "nav.follow": "팔로우", "nav.contact": "문의", "lang": "언어",
     "tagline": "작은 게임, <span>하나의 큰 아이디어</span>",
     "lead": "A.K. Soft Games는 iPhone용, 그리고 이제 Android용으로도 차분하고 영리한 게임을 만드는 아주 작은 인디 스튜디오입니다. 타이머도 압박도 없습니다. 게임마다 하나의 아이디어를 손에 착 감길 때까지 다듬습니다.",
@@ -251,6 +259,7 @@ window.I18N = {
   },
   "zh-Hans": {
     "echo.android": "在 Android 上测试",
+    "echo.web": "在浏览器中玩",
     "nav.games": "游戏", "nav.follow": "关注", "nav.contact": "联系", "lang": "语言",
     "tagline": "小游戏，<span>一个大创意</span>",
     "lead": "A.K. Soft Games 是一家很小的独立工作室，为 iPhone（现在也为 Android）制作安静又巧妙的游戏。没有倒计时，没有压力：每款游戏只有一个创意，打磨到握在手里感觉刚刚好。",
@@ -282,6 +291,7 @@ window.I18N = {
   },
   "zh-Hant": {
     "echo.android": "在 Android 上測試",
+    "echo.web": "在瀏覽器中玩",
     "nav.games": "遊戲", "nav.follow": "追蹤", "nav.contact": "聯絡", "lang": "語言",
     "tagline": "小遊戲，<span>一個大創意</span>",
     "lead": "A.K. Soft Games 是一家很小的獨立工作室，為 iPhone（現在也為 Android）製作安靜又巧妙的遊戲。沒有倒數計時，沒有壓力：每款遊戲只有一個創意，打磨到握在手裡感覺剛剛好。",
@@ -313,6 +323,7 @@ window.I18N = {
   },
   tr: {
     "echo.android": "Android'de test et",
+    "echo.web": "Tarayıcıda oyna",
     "nav.games": "Oyunlar", "nav.follow": "Takip et", "nav.contact": "İletişim", "lang": "Dil",
     "tagline": "Küçük oyunlar, <span>tek büyük fikir</span>",
     "lead": "A.K. Soft Games, iPhone için ve artık Android için de sakin, zekice oyunlar yapan minicik bir bağımsız stüdyo. Süre yok, baskı yok: her oyun tek bir fikir, elinde iyi hissettirene kadar cilalanmış.",
@@ -344,6 +355,7 @@ window.I18N = {
   },
   pl: {
     "echo.android": "Testuj na Androidzie",
+    "echo.web": "Graj w przeglądarce",
     "nav.games": "Gry", "nav.follow": "Obserwuj", "nav.contact": "Kontakt", "lang": "Język",
     "tagline": "Małe gry z <span>jednym wielkim pomysłem</span>",
     "lead": "A.K. Soft Games to malutkie niezależne studio, które tworzy spokojne, pomysłowe gry na iPhone’a, a teraz także na Androida. Bez zegarów, bez presji: każda gra to jeden pomysł, dopracowany, aż dobrze leży w dłoniach.",
@@ -375,6 +387,7 @@ window.I18N = {
   },
   id: {
     "echo.android": "Uji di Android",
+    "echo.web": "Main di browser",
     "nav.games": "Game", "nav.follow": "Ikuti", "nav.contact": "Kontak", "lang": "Bahasa",
     "tagline": "Game kecil dengan <span>satu ide besar</span>",
     "lead": "A.K. Soft Games adalah studio indie mungil yang membuat game tenang dan cerdas untuk iPhone, dan kini juga Android. Tanpa timer, tanpa tekanan: setiap game adalah satu ide, dipoles sampai terasa nyaman di tanganmu.",

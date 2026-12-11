@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Echo Climb · play in your browser</title>
+<meta name="description" content="Every fall leaves a stone you can stand on. A one-tap moonlit puzzle platformer by A.K. Soft Games: play it free in your browser.">
+<meta property="og:title" content="Echo Climb · play in your browser">
+<meta property="og:description" content="Every fall leaves a stone you can stand on. One tap, 20 levels, free.">
+<meta property="og:image" content="https://kulykandrii.github.io/aksoftgames/assets/echo.jpg">
+<meta name="theme-color" content="#0d0f29">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0f29; color: #fff2d1;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+    -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+  #cover { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 22px; text-align: center; padding: 0 24px; background: linear-gradient(#0d0f29, #33214f); transition: opacity .12s; }
+  #cover.gone { opacity: 0; pointer-events: none; }
+  #moon { width: 84px; height: 84px; border-radius: 50%; background: #fff2d1; box-shadow: 0 0 60px 12px rgba(255, 224, 170, .35); }
+  #bar { width: min(260px, 60vw); height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+  #fill { width: 0; height: 100%; border-radius: 4px; background: #fff2d1; transition: width .15s; }
+  #note { margin: 0; font-size: 17px; line-height: 1.45; max-width: 420px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="-1"></canvas>
+<div id="cover">
+  <div id="moon"></div>
+  <div id="bar"><div id="fill"></div></div>
+  <p id="note" hidden></p>
+</div>
+<script>
+(function () {
+  "use strict";
+  var host = location.hostname;
+  var local = host === "localhost" || host === "127.0.0.1" || host === "[::1]";
+  var portal = host === "crazygames.com" || host.endsWith(".crazygames.com");
+  // The studio's own site (GitHub Pages): no SDK there, so the time zone alone keeps Russia and Belarus out.
+  var site = host === "kulykandrii.github.io" && location.pathname.indexOf("/aksoftgames/") === 0;
+  var query = new URLSearchParams(location.search);
+  var sdk = null;
+
+  // a.k.soft rule: no distribution in Russia or Belarus. The portal says where the player is; when it cannot,
+  // the clock's time zone stands in for it. (Simferopol is in Ukraine and is not on the list.)
+  var CLOSED = ["RU", "BY"];
+  var CLOSED_ZONES = ["Europe/Moscow", "Europe/Kaliningrad", "Europe/Samara", "Europe/Volgograd", "Europe/Saratov",
+    "Europe/Astrakhan", "Europe/Ulyanovsk", "Europe/Kirov", "Asia/Yekaterinburg", "Asia/Omsk", "Asia/Novosibirsk",
+    "Asia/Barnaul", "Asia/Tomsk", "Asia/Novokuznetsk", "Asia/Krasnoyarsk", "Asia/Irkutsk", "Asia/Chita", "Asia/Yakutsk",
+    "Asia/Khandyga", "Asia/Vladivostok", "Asia/Ust-Nera", "Asia/Magadan", "Asia/Sakhalin", "Asia/Srednekolymsk",
+    "Asia/Kamchatka", "Asia/Anadyr", "Europe/Minsk", "W-SU"];
+
+  function zone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; }
+  }
+
+  function closed(country) {
+    if (country) return CLOSED.indexOf(country.toUpperCase()) >= 0;
+    return CLOSED_ZONES.indexOf(local && query.get("zone") || zone()) >= 0;
+  }
+
+  function say(text) {
+    document.getElementById("bar").hidden = true;
+    var note = document.getElementById("note");
+    note.textContent = text;
+    note.hidden = false;
+  }
+
+  function script(src) {
+    return new Promise(function (done, fail) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = done;
+      s.onerror = function () { fail(new Error("cannot load " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function within(promise, ms) {
+    return Promise.race([promise, new Promise(function (_, fail) { setTimeout(function () { fail(new Error("too slow")); }, ms); })]);
+  }
+
+  // The portal's SDK: the player's country, the saved progress and the in-a-level signal. Without it the game still runs.
+  function startSdk() {
+    if (!portal && !(local && query.get("sdk"))) return Promise.resolve();
+    return within(script("https://sdk.crazygames.com/crazygames-sdk-v3.js").then(function () {
+      return window.CrazyGames.SDK.init();
+    }), 6000).then(function () {
+      if (window.CrazyGames.SDK.environment !== "disabled") sdk = window.CrazyGames.SDK;
+    }).catch(function (e) { console.warn("SDK: " + e.message); });
+  }
+
+  function country() {
+    if (local && query.get("country")) return query.get("country");
+    try { return sdk && sdk.user.systemInfo && sdk.user.systemInfo.countryCode || ""; } catch (e) { return ""; }
+  }
+
+  // Progress: with the portal's account when its store is on, else in this browser.
+  var PREFIX = "echo-climb.";
+  var memory = {};
+  function store() {
+    try { if (sdk && sdk.data) { sdk.data.getItem(PREFIX + "probe"); return sdk.data; } } catch (e) { }
+    try { localStorage.getItem(PREFIX + "probe"); return localStorage; } catch (e) { }
+    return { getItem: function (k) { return k in memory ? memory[k] : null; }, setItem: function (k, v) { memory[k] = v; } };
+  }
+  var kept = null;
+  window.akPage = {
+    open: false,   // set once the country is let in; the game does not start without it (Web.LetIn)
+    read: function (key) {
+      try { return (kept || (kept = store())).getItem(PREFIX + key) || ""; } catch (e) { return ""; }
+    },
+    write: function (key, value) {
+      try { (kept || (kept = store())).setItem(PREFIX + key, value); } catch (e) { }
+    },
+    gameplay: function (playing) {
+      try { if (sdk) { if (playing) sdk.game.gameplayStart(); else sdk.game.gameplayStop(); } } catch (e) { }
+    }
+  };
+
+  function startGame() {
+    var build = "Build/";
+    return script(build + "Web.loader.js").then(function () {
+      var config = {
+        dataUrl: build + "Web.data.unityweb",
+        frameworkUrl: build + "Web.framework.js.unityweb",
+        codeUrl: build + "Web.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "a.k.soft",
+        productName: "Echo Climb",
+        productVersion: "1.2.0"
+      };
+      var canvas = document.getElementById("game");
+      return createUnityInstance(canvas, config, function (p) {
+        document.getElementById("fill").style.width = Math.round(p * 100) + "%";
+      }).then(function (unity) {
+        if (local) window.unityInstance = unity;   // for checks
+        document.getElementById("fill").style.width = "100%";
+        document.getElementById("cover").className = "gone";
+        setTimeout(function () { document.getElementById("cover").hidden = true; }, 200);
+        canvas.focus();
+        window.addEventListener("pointerdown", function () { canvas.focus(); });
+      });
+    });
+  }
+
+  // Space and the arrows play the game; they must not scroll the page around it.
+  window.addEventListener("keydown", function (e) {
+    if ([" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].indexOf(e.key) >= 0) e.preventDefault();
+  });
+  window.addEventListener("wheel", function (e) { e.preventDefault(); }, { passive: false });
+  window.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+  if (!portal && !site && !local) { say("Play Echo Climb at kulykandrii.github.io/aksoftgames"); return; }
+  startSdk().then(function () {
+    if (closed(country())) { say("Echo Climb is not available in your region."); return; }
+    window.akPage.open = true;
+    return startGame();
+  }).catch(function (e) {
+    console.error(e);
+    say("Echo Climb could not start. Please reload the page.");
+  });
+})();
+</script>
+</body>
+</html>
