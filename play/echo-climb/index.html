@@ -41,6 +41,14 @@
   // The studio's own site (GitHub Pages): no SDK there, so the time zone alone keeps Russia and Belarus out.
   var site = host === "kulykandrii.github.io" && location.pathname.indexOf("/aksoftgames/") === 0;
   var query = new URLSearchParams(location.search);
+  // Page views on the studio's own site (Cloudflare Web Analytics: no cookies, no personal data).
+  if (site) {
+    var beacon = document.createElement("script");
+    beacon.defer = true;
+    beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    beacon.setAttribute("data-cf-beacon", '{"token": "f21ba7eb4e384abbb1a2d003a7d27993"}');
+    document.head.appendChild(beacon);
+  }
   var sdk = null;
 
   // a.k.soft rule: no distribution in Russia or Belarus. The portal says where the player is; when it cannot,
