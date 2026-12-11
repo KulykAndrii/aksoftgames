@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Ricochet Pop · play in your browser</title>
+<meta name="description" content="Bank the shot. Pop the picture. A game by A.K. Soft Games: play it free in your browser.">
+<meta property="og:title" content="Ricochet Pop · play in your browser">
+<meta property="og:description" content="Bank the shot. Pop the picture. Free, in your browser.">
+<meta property="og:image" content="https://kulykandrii.github.io/aksoftgames/assets/ricochet.jpg">
+<meta name="theme-color" content="#fff4e0">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #fff4e0; color: #17141c;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+    -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+  /* The game is made for a phone held upright: on a wider screen it stands in the middle as a column shaped like a phone (9:19.5). */
+  #game { position: fixed; top: 0; left: 50%; transform: translateX(-50%); height: 100%; display: block; outline: none;
+    width: min(100vw, calc(100vh * 9 / 19.5)); width: min(100vw, calc(100dvh * 9 / 19.5)); }
+  #cover { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 22px; text-align: center; padding: 0 24px; background: #fff4e0; transition: opacity .12s; }
+  #cover.gone { opacity: 0; pointer-events: none; }
+  #icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
+  #bar { width: min(260px, 60vw); height: 8px; border-radius: 4px; background: rgba(128, 128, 128, .25); overflow: hidden; }
+  #fill { width: 0; height: 100%; border-radius: 4px; background: #ff458c; transition: width .15s; }
+  #note { margin: 0; font-size: 17px; line-height: 1.45; max-width: 420px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="-1"></canvas>
+<div id="cover">
+  <img id="icon" src="../../assets/ricochet-icon.png" alt="">
+  <div id="bar"><div id="fill"></div></div>
+  <p id="note" hidden></p>
+</div>
+<script>
+(function () {
+  "use strict";
+  var host = location.hostname;
+  var local = host === "localhost" || host === "127.0.0.1" || host === "[::1]";
+  // The studio's own site (GitHub Pages): the only place this page starts the game.
+  var site = host === "kulykandrii.github.io" && location.pathname.indexOf("/aksoftgames/") === 0;
+  var query = new URLSearchParams(location.search);
+
+  // Page views on the studio's own site (Cloudflare Web Analytics: no cookies, no personal data).
+  if (site) {
+    var beacon = document.createElement("script");
+    beacon.defer = true;
+    beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    beacon.setAttribute("data-cf-beacon", '{"token": "f21ba7eb4e384abbb1a2d003a7d27993"}');
+    document.head.appendChild(beacon);
+  }
+
+  // a.k.soft rule: no distribution in Russia or Belarus. A static site cannot see the country, so the clock's time zone
+  // stands in for it. (Simferopol is in Ukraine and is not on the list.)
+  var CLOSED_ZONES = ["Europe/Moscow", "Europe/Kaliningrad", "Europe/Samara", "Europe/Volgograd", "Europe/Saratov",
+    "Europe/Astrakhan", "Europe/Ulyanovsk", "Europe/Kirov", "Asia/Yekaterinburg", "Asia/Omsk", "Asia/Novosibirsk",
+    "Asia/Barnaul", "Asia/Tomsk", "Asia/Novokuznetsk", "Asia/Krasnoyarsk", "Asia/Irkutsk", "Asia/Chita", "Asia/Yakutsk",
+    "Asia/Khandyga", "Asia/Vladivostok", "Asia/Ust-Nera", "Asia/Magadan", "Asia/Sakhalin", "Asia/Srednekolymsk",
+    "Asia/Kamchatka", "Asia/Anadyr", "Europe/Minsk", "W-SU"];
+
+  function zone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; }
+  }
+
+  function say(text) {
+    document.getElementById("bar").hidden = true;
+    var note = document.getElementById("note");
+    note.textContent = text;
+    note.hidden = false;
+  }
+
+  function script(src) {
+    return new Promise(function (done, fail) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = done;
+      s.onerror = function () { fail(new Error("cannot load " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  // The page's side of Common/Web.cs. Progress is Unity's own PlayerPrefs (kept in this browser).
+  var PREFIX = "ricochet.";
+  window.akPage = {
+    open: false,   // set once the player is let in; the game does not start without it (Web.LetIn)
+    read: function (key) { try { return localStorage.getItem(PREFIX + key) || ""; } catch (e) { return ""; } },
+    write: function (key, value) { try { localStorage.setItem(PREFIX + key, value); } catch (e) { } },
+    gameplay: function (playing) { }
+  };
+
+  function startGame() {
+    var build = "Build/";
+    return script(build + "Web.loader.js").then(function () {
+      var config = {
+        dataUrl: build + "Web.data.unityweb",
+        frameworkUrl: build + "Web.framework.js.unityweb",
+        codeUrl: build + "Web.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "a.k.soft",
+        productName: "Ricochet Pop",
+        productVersion: "1.1.0"
+      };
+      var canvas = document.getElementById("game");
+      return createUnityInstance(canvas, config, function (p) {
+        document.getElementById("fill").style.width = Math.round(p * 100) + "%";
+      }).then(function (unity) {
+        if (local) window.unityInstance = unity;   // for checks
+        document.getElementById("fill").style.width = "100%";
+        document.getElementById("cover").className = "gone";
+        setTimeout(function () { document.getElementById("cover").hidden = true; }, 200);
+        canvas.focus();
+        window.addEventListener("pointerdown", function () { canvas.focus(); });
+      });
+    });
+  }
+
+  window.addEventListener("keydown", function (e) {
+    if ([" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].indexOf(e.key) >= 0) e.preventDefault();
+  });
+  window.addEventListener("wheel", function (e) { e.preventDefault(); }, { passive: false });
+  window.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+  if (!site && !local) { say("Play Ricochet Pop at kulykandrii.github.io/aksoftgames"); return; }
+  if (CLOSED_ZONES.indexOf(local && query.get("zone") || zone()) >= 0) { say("Ricochet Pop is not available in your region."); return; }
+  window.akPage.open = true;
+  startGame().catch(function (e) {
+    console.error(e);
+    say("Ricochet Pop could not start. Please reload the page.");
+  });
+})();
+</script>
+</body>
+</html>
