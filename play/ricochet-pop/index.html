@@ -8,18 +8,18 @@
 <meta property="og:title" content="Ricochet Pop · play in your browser">
 <meta property="og:description" content="Bank the shot. Pop the picture. Free, in your browser.">
 <meta property="og:image" content="https://kulykandrii.github.io/aksoftgames/assets/ricochet.jpg">
-<meta name="theme-color" content="#fff4e0">
+<meta name="theme-color" content="#ffd429">
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #fff4e0; color: #17141c;
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #ffd429; color: #17141c;
     font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
     -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
     -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
   #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
   #cover { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 22px; text-align: center; padding: 0 24px; background: #fff4e0; transition: opacity .12s; }
+    gap: 22px; text-align: center; padding: 0 24px; background: #ffd429; transition: opacity .12s; }
   #cover.gone { opacity: 0; pointer-events: none; }
   #icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
-  #bar { width: min(260px, 60vw); height: 8px; border-radius: 4px; background: rgba(128, 128, 128, .25); overflow: hidden; }
+  #bar { width: min(260px, 60vw); height: 8px; border-radius: 4px; background: #17141c; overflow: hidden; }
   #fill { width: 0; height: 100%; border-radius: 4px; background: #ff458c; transition: width .15s; }
   #note { margin: 0; font-size: 17px; line-height: 1.45; max-width: 420px; }
   [hidden] { display: none !important; }
@@ -98,7 +98,7 @@
         streamingAssetsUrl: "StreamingAssets",
         companyName: "a.k.soft",
         productName: "Ricochet Pop",
-        productVersion: "1.1.0"
+        productVersion: "1.2.0"
       };
       var canvas = document.getElementById("game");
       return createUnityInstance(canvas, config, function (p) {
@@ -113,6 +113,26 @@
       });
     });
   }
+
+  // A click on a trackpad can go down and up between two of the game's frames, and Unity, which looks once a frame, misses
+  // it. Such a release is held back until the game has seen the press.
+  var frame = 0, pressed = -9;
+  (function count() { frame++; requestAnimationFrame(count); })();
+  ["pointerdown", "mousedown"].forEach(function (type) {
+    window.addEventListener(type, function (e) {
+      pressed = frame;
+      // And it knows where the pointer is only from its moves: a press without one (the window just came to the front) says so first.
+      if (type === "mousedown") e.target.dispatchEvent(new MouseEvent("mousemove", e));
+    }, true);
+  });
+  ["pointerup", "mouseup"].forEach(function (type) {
+    window.addEventListener(type, function (e) {
+      if (!e.isTrusted || e.pointerType === "touch" || frame - pressed >= 2) return;
+      e.stopImmediatePropagation();
+      var to = e.target, again = new e.constructor(type, e), due = pressed + 2;
+      (function wait() { if (frame < due) requestAnimationFrame(wait); else to.dispatchEvent(again); })();
+    }, true);
+  });
 
   window.addEventListener("keydown", function (e) {
     if ([" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].indexOf(e.key) >= 0) e.preventDefault();
