@@ -88,13 +88,18 @@
     gameplay: function (playing) { }
   };
 
+  // Every build has its own address for its files (WebBuild writes the mark): a browser may still keep an older one's, and
+  // code of one build cannot read another's data.
+  var BUILD = "8063d81350";
+
   function startGame() {
-    var build = "Build/";
-    return script(build + "Web.loader.js").then(function () {
+    var build = "Build/", mark = "?v=" + BUILD;
+    return script(build + "Web.loader.js" + mark).then(function () {
       var config = {
-        dataUrl: build + "Web.data.unityweb",
-        frameworkUrl: build + "Web.framework.js.unityweb",
-        codeUrl: build + "Web.wasm.unityweb",
+        dataUrl: build + "Web.data.unityweb" + mark,
+        frameworkUrl: build + "Web.framework.js.unityweb" + mark,
+        codeUrl: build + "Web.wasm.unityweb" + mark,
+        cacheControl: function () { return "no-store"; },   // the browser's own cache will do: Unity's would keep every build
         streamingAssetsUrl: "StreamingAssets",
         companyName: "a.k.soft",
         productName: "Ricochet Pop",
@@ -134,6 +139,15 @@
     }, true);
   });
 
+  /** Whether a failed start may be tried again: once in a row. */
+  function again(failed) {
+    try {
+      var tried = sessionStorage.getItem(PREFIX + "again") === "1";
+      if (failed && !tried) sessionStorage.setItem(PREFIX + "again", "1"); else sessionStorage.removeItem(PREFIX + "again");
+      return failed && !tried;
+    } catch (e) { return false; }
+  }
+
   window.addEventListener("keydown", function (e) {
     if ([" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].indexOf(e.key) >= 0) e.preventDefault();
   });
@@ -143,8 +157,14 @@
   if (!site && !local) { say("Play Ricochet Pop at kulykandrii.github.io/aksoftgames"); return; }
   if (CLOSED_ZONES.indexOf(local && query.get("zone") || zone()) >= 0) { say("Ricochet Pop is not available in your region."); return; }
   window.akPage.open = true;
-  startGame().catch(function (e) {
+  startGame().then(function () { again(false); }, function (e) {
     console.error(e);
+    // The page itself may be an old one the browser kept, with the files of a newer build: once more, with a fresh page.
+    if (again(true)) {
+      var reload = function () { location.reload(); };
+      fetch(location.href, { cache: "reload" }).then(reload, reload);
+      return;
+    }
     say("Ricochet Pop could not start. Please reload the page.");
   });
 })();
