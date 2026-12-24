@@ -2,6 +2,7 @@
 // The same words as the games and their store pages; game subtitles (Meteor Dodge, Outrun the Light...) stay English.
 window.I18N = {
   uk: {
+    "maddam.kind": "Будуй і боронися · лісова бійка", "maddam.pitch": "Вдень будуй греблю. Вночі тримай оборону.", "maddam.about": "Злий бобер збирає монети, зводить хатку, стіни й казарми та відвойовує долину ділянка за ділянкою. Вночі йдуть набіги, а в кінці долини чекає Крокодил-король.", "maddam.p1": "День і ніч", "maddam.p2": "Три герої", "maddam.p3": "Долина, яку треба відвоювати", "soon": "Скоро в App Store",
     "echo.android": "Тестувати на Android",
     "web": "Грати в браузері",
     "nav.games": "Ігри", "nav.follow": "Стежити", "nav.contact": "Контакти", "lang": "Мова",
@@ -34,6 +35,7 @@ window.I18N = {
     "privacy.of": "{0}: конфіденційність"
   },
   es: {
+    "maddam.kind": "Construye y defiende · pelea en el bosque", "maddam.pitch": "Levanta la presa de día. Defiéndela de noche.", "maddam.about": "Un castor gruñón reúne monedas, levanta su guarida, murallas y cuarteles y reconquista el valle parcela a parcela. Al caer la noche llegan los asaltantes, y al fondo espera el Rey Cocodrilo.", "maddam.p1": "Día y noche", "maddam.p2": "Tres héroes", "maddam.p3": "Un valle que reconquistar", "soon": "Muy pronto en el App Store",
     "echo.android": "Pruébalo en Android",
     "web": "Jugar en el navegador",
     "nav.games": "Juegos", "nav.follow": "Síguenos", "nav.contact": "Contacto", "lang": "Idioma",
@@ -66,6 +68,7 @@ window.I18N = {
     "privacy.of": "{0}: privacidad"
   },
   pt: {
+    "maddam.kind": "Construa e defenda · pancadaria na floresta", "maddam.pitch": "Erga a represa de dia. Segure-a à noite.", "maddam.about": "Um castor rabugento junta moedas, levanta a toca, muralhas e quartéis e reconquista o vale pedaço por pedaço. Quando anoitece chegam os invasores, e lá no fim espera o Rei Crocodilo.", "maddam.p1": "Dia e noite", "maddam.p2": "Três heróis", "maddam.p3": "Um vale para reconquistar", "soon": "Em breve na App Store",
     "echo.android": "Teste no Android",
     "web": "Jogar no navegador",
     "nav.games": "Jogos", "nav.follow": "Siga", "nav.contact": "Contato", "lang": "Idioma",
@@ -98,6 +101,7 @@ window.I18N = {
     "privacy.of": "{0}: privacidade"
   },
   de: {
+    "maddam.kind": "Bauen und verteidigen · Waldkeilerei", "maddam.pitch": "Tagsüber den Damm bauen. Nachts halten.", "maddam.about": "Ein grummeliger Biber sammelt Münzen, baut Burg, Mauern und Kasernen und holt sich das Tal Stück für Stück zurück. Nachts kommen die Angreifer, und am Ende wartet der Krokodilkönig.", "maddam.p1": "Tag und Nacht", "maddam.p2": "Drei Helden", "maddam.p3": "Ein Tal zum Zurückerobern", "soon": "Bald im App Store",
     "echo.android": "Auf Android testen",
     "web": "Im Browser spielen",
     "nav.games": "Spiele", "nav.follow": "Folgen", "nav.contact": "Kontakt", "lang": "Sprache",
@@ -130,6 +134,7 @@ window.I18N = {
     "privacy.of": "{0}: Datenschutz"
   },
   fr: {
+    "maddam.kind": "Construire et défendre · bagarre en forêt", "maddam.pitch": "Le jour, bâtis le barrage. La nuit, tiens bon.", "maddam.about": "Un castor grincheux ramasse des pièces, élève sa hutte, des murs et des casernes et reconquiert la vallée parcelle après parcelle. La nuit, les pillards arrivent, et tout au bout attend le Roi Crocodile.", "maddam.p1": "Jour et nuit", "maddam.p2": "Trois héros", "maddam.p3": "Une vallée à reconquérir", "soon": "Bientôt sur l’App Store",
     "echo.android": "Tester sur Android",
     "web": "Jouer dans le navigateur",
     "nav.games": "Jeux", "nav.follow": "Suivre", "nav.contact": "Contact", "lang": "Langue",
@@ -162,6 +167,7 @@ window.I18N = {
     "privacy.of": "{0} : confidentialité"
   },
   it: {
+    "maddam.kind": "Costruisci e difendi · rissa nel bosco", "maddam.pitch": "Di giorno costruisci la diga. Di notte difendila.", "maddam.about": "Un castoro brontolone raccoglie monete, tira su la tana, mura e caserme e si riprende la valle pezzo dopo pezzo. Di notte arrivano i predoni, e in fondo aspetta il Re Coccodrillo.", "maddam.p1": "Giorno e notte", "maddam.p2": "Tre eroi", "maddam.p3": "Una valle da riconquistare", "soon": "Presto sull’App Store",
     "echo.android": "Provalo su Android",
     "web": "Gioca nel browser",
     "nav.games": "Giochi", "nav.follow": "Seguici", "nav.contact": "Contatti", "lang": "Lingua",
@@ -194,6 +200,7 @@ window.I18N = {
     "privacy.of": "{0}: privacy"
   },
   ja: {
+    "maddam.kind": "建築＆防衛・森の大乱闘", "maddam.pitch": "昼はダムを築き、夜は守り抜け。", "maddam.about": "気むずかしいビーバーがコインを集め、巣や壁や兵舎を建てて、谷を少しずつ取り戻します。夜には襲撃者がやって来て、谷の奥ではワニの王が待っています。", "maddam.p1": "昼と夜", "maddam.p2": "3人のヒーロー", "maddam.p3": "取り戻すべき谷", "soon": "App Storeに近日登場",
     "echo.android": "Android でテスト",
     "web": "ブラウザでプレイ",
     "nav.games": "ゲーム", "nav.follow": "フォロー", "nav.contact": "お問い合わせ", "lang": "言語",
@@ -226,6 +233,7 @@ window.I18N = {
     "privacy.of": "{0}のプライバシー"
   },
   ko: {
+    "maddam.kind": "건설과 방어 · 숲속 대난투", "maddam.pitch": "낮에는 댐을 짓고, 밤에는 지켜내세요.", "maddam.about": "심술궂은 비버가 동전을 모아 보금자리와 성벽, 병영을 세우고 골짜기를 한 구역씩 되찾습니다. 밤이 되면 습격자들이 몰려오고, 골짜기 끝에는 악어 왕이 기다립니다.", "maddam.p1": "낮과 밤", "maddam.p2": "세 명의 영웅", "maddam.p3": "되찾아야 할 골짜기", "soon": "App Store 출시 예정",
     "echo.android": "Android에서 테스트",
     "web": "브라우저에서 플레이",
     "nav.games": "게임", "nav.follow": "팔로우", "nav.contact": "문의", "lang": "언어",
@@ -258,6 +266,7 @@ window.I18N = {
     "privacy.of": "{0} 개인정보 처리방침"
   },
   "zh-Hans": {
+    "maddam.kind": "建造与防守 · 森林大乱斗", "maddam.pitch": "白天筑坝，夜晚死守。", "maddam.about": "一只暴脾气的河狸收集金币，建起窝巢、城墙和兵营，一块一块夺回山谷。夜幕降临，来犯者蜂拥而至，山谷尽头还有鳄鱼王在等着。", "maddam.p1": "昼夜交替", "maddam.p2": "三位英雄", "maddam.p3": "等你夺回的山谷", "soon": "即将登陆 App Store",
     "echo.android": "在 Android 上测试",
     "web": "在浏览器中玩",
     "nav.games": "游戏", "nav.follow": "关注", "nav.contact": "联系", "lang": "语言",
@@ -290,6 +299,7 @@ window.I18N = {
     "privacy.of": "{0} 隐私政策"
   },
   "zh-Hant": {
+    "maddam.kind": "建造與防守 · 森林大亂鬥", "maddam.pitch": "白天築壩，夜晚死守。", "maddam.about": "一隻暴脾氣的河狸收集金幣，建起巢穴、城牆和兵營，一塊一塊奪回山谷。夜幕降臨，來犯者蜂擁而至，山谷盡頭還有鱷魚王在等著。", "maddam.p1": "日夜交替", "maddam.p2": "三位英雄", "maddam.p3": "等你奪回的山谷", "soon": "即將登上 App Store",
     "echo.android": "在 Android 上測試",
     "web": "在瀏覽器中玩",
     "nav.games": "遊戲", "nav.follow": "追蹤", "nav.contact": "聯絡", "lang": "語言",
@@ -322,6 +332,7 @@ window.I18N = {
     "privacy.of": "{0} 隱私權政策"
   },
   tr: {
+    "maddam.kind": "İnşa et ve savun · orman kavgası", "maddam.pitch": "Gündüz barajı kur. Gece ayakta tut.", "maddam.about": "Huysuz bir kunduz altın toplar, yuvasını, surları ve kışlaları yükseltir ve vadiyi parça parça geri alır. Gece baskıncılar gelir, vadinin sonunda ise Timsah Kral bekler.", "maddam.p1": "Gündüz ve gece", "maddam.p2": "Üç kahraman", "maddam.p3": "Geri alınacak bir vadi", "soon": "Yakında App Store’da",
     "echo.android": "Android'de test et",
     "web": "Tarayıcıda oyna",
     "nav.games": "Oyunlar", "nav.follow": "Takip et", "nav.contact": "İletişim", "lang": "Dil",
@@ -354,6 +365,7 @@ window.I18N = {
     "privacy.of": "{0} gizliliği"
   },
   pl: {
+    "maddam.kind": "Buduj i broń · leśna rozróba", "maddam.pitch": "W dzień buduj tamę. W nocy jej broń.", "maddam.about": "Zrzędliwy bóbr zbiera monety, stawia żeremie, mury i koszary i odbija dolinę kawałek po kawałku. Nocą nadciągają najeźdźcy, a na końcu czeka Król Krokodyli.", "maddam.p1": "Dzień i noc", "maddam.p2": "Trzech bohaterów", "maddam.p3": "Dolina do odbicia", "soon": "Wkrótce w App Store",
     "echo.android": "Testuj na Androidzie",
     "web": "Graj w przeglądarce",
     "nav.games": "Gry", "nav.follow": "Obserwuj", "nav.contact": "Kontakt", "lang": "Język",
@@ -386,6 +398,7 @@ window.I18N = {
     "privacy.of": "{0}: prywatność"
   },
   id: {
+    "maddam.kind": "Bangun dan bertahan · tawuran hutan", "maddam.pitch": "Bangun bendungan saat siang. Pertahankan saat malam.", "maddam.about": "Berang-berang pemarah mengumpulkan koin, mendirikan sarang, tembok, dan barak, lalu merebut kembali lembah sepetak demi sepetak. Malam hari para penyerbu datang, dan di ujung lembah Raja Buaya menunggu.", "maddam.p1": "Siang dan malam", "maddam.p2": "Tiga pahlawan", "maddam.p3": "Lembah untuk direbut kembali", "soon": "Segera di App Store",
     "echo.android": "Uji di Android",
     "web": "Main di browser",
     "nav.games": "Game", "nav.follow": "Ikuti", "nav.contact": "Kontak", "lang": "Bahasa",

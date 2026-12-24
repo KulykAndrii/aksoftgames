@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A.K. Soft Games – small games with one big idea</title>
-  <meta name="description" content="A.K. Soft Games is a tiny indie studio making small mobile games with one big idea: Space Adventure, Shadow Walk, Echo Climb, Pour & Freeze, Ricochet Pop and Domino Bells.">
+  <meta name="description" content="A.K. Soft Games is a tiny indie studio making small mobile games with one big idea: Space Adventure, Shadow Walk, Echo Climb, Pour & Freeze, Ricochet Pop, Domino Bells and Mad Dam.">
   <link rel="canonical" href="https://kulykandrii.github.io/aksoftgames/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="A.K. Soft Games">
@@ -143,7 +143,7 @@
     }
     .game:nth-child(even) .phone { --tilt: 2deg; }
     .game:hover .phone { transform: rotate(0) translateY(-4px); }
-    .phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; background: #000; }
+    .phone video, .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; background: #000; }
 
     .head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
     .head img { width: 68px; height: 68px; border-radius: 22%; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); }
@@ -169,7 +169,8 @@
     .domino  { --card: radial-gradient(120% 120% at 100% 0%, #2a7a58, #134432 70%); --accent: #ffc952; --on-accent: #3a2410; --glow: rgba(255, 201, 82, 0.3); --frame: #3a2410; --chip: rgba(255, 243, 214, 0.12); --dot: #ffc952; --shadow: rgba(0, 0, 0, 0.3); }
     .shadow  { --card: linear-gradient(90deg, rgba(120, 14, 30, 0.5), transparent 8%, transparent 92%, rgba(120, 14, 30, 0.5)), radial-gradient(60% 90% at 35% 0%, rgba(255, 200, 130, 0.18), transparent 70%), linear-gradient(170deg, #2a1620, #100c18 65%); --accent: #ffd678; --on-accent: #2a1a1e; --glow: rgba(255, 170, 80, 0.3); --frame: #0c0910; --chip: rgba(255, 214, 120, 0.12); --dot: #ffd678; --shadow: rgba(255, 170, 80, 0.25);
                box-shadow: inset 0 4px 0 #c8963f, inset 0 0 0 1px rgba(255, 214, 120, 0.14); }
-    .space, .shadow, .echo, .pour, .ricochet, .domino { background: var(--card); }
+    .maddam  { --card: linear-gradient(160deg, #5a3416, #24150a 70%); --accent: #ffa62b; --on-accent: #3a2008; --glow: rgba(255, 166, 43, 0.35); --frame: #3a2410; --chip: rgba(255, 243, 214, 0.12); --dot: #ffd36b; --shadow: rgba(0, 0, 0, 0.3); }
+    .space, .shadow, .echo, .pour, .ricochet, .domino, .maddam { background: var(--card); }
     /* The light cards: white on them cannot be read. */
     .pour .play, .ricochet .play { background: var(--chip); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(22, 35, 58, 0.16); }
 
@@ -378,6 +379,24 @@
               <a class="btn store" href="https://apps.apple.com/app/apple-store/id6826819759?pt=128585058&amp;ct=site&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.37 1.94-3.5 2.03-3.56-1.1-1.62-2.83-1.84-3.44-1.86-1.46-.15-2.86.86-3.6.86-.75 0-1.89-.84-3.1-.82-1.6.02-3.07.93-3.89 2.36-1.66 2.88-.42 7.13 1.19 9.47.79 1.14 1.73 2.42 2.96 2.37 1.19-.05 1.64-.77 3.08-.77 1.43 0 1.84.77 3.1.74 1.28-.02 2.09-1.16 2.87-2.31.9-1.32 1.28-2.6 1.3-2.67-.03-.01-2.48-.95-2.5-3.81zM14.03 5.6c.65-.8 1.1-1.9.98-3-.94.04-2.09.63-2.77 1.42-.6.7-1.14 1.84-1 2.92 1.05.08 2.13-.54 2.79-1.34z"/></svg><span data-i18n="appstore">Free on the App Store</span></a>
               <a class="btn play" href="play/domino-bells/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.1v13.8c0 .8.9 1.3 1.6.8l10.4-6.9c.6-.4.6-1.2 0-1.6L9.6 4.3C8.9 3.8 8 4.3 8 5.1z"/></svg><span data-i18n="web">Play in browser</span></a>
               <a class="privacy" href="https://kulykandrii.github.io/domino-bells-privacy/" data-i18n="privacy">Privacy</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game maddam">
+          <div class="phone"><img src="assets/maddam.jpg" alt="Mad Dam gameplay" width="360" height="780" loading="lazy"></div>
+          <div>
+            <div class="head">
+              <img src="assets/maddam-icon.png" alt="" width="68" height="68">
+              <div><h3>Mad Dam: Beaver Siege</h3><p class="kind" data-i18n="maddam.kind">Build and defend · woodland brawl</p></div>
+            </div>
+            <p class="pitch" data-i18n="maddam.pitch">Build the dam by day. Hold it by night.</p>
+            <p class="about" data-i18n="maddam.about">A grumpy beaver gathers coins, raises a lodge, walls and barracks, and wins back the valley piece by piece. When night falls the raiders come, and at the far end waits the Crocodile King.</p>
+            <ul class="points"><li data-i18n="maddam.p1">Day and night</li><li data-i18n="maddam.p2">Three heroes</li><li data-i18n="maddam.p3">A valley to win back</li></ul>
+            <div class="actions">
+              <a class="btn play" href="play/mad-dam/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.1v13.8c0 .8.9 1.3 1.6.8l10.4-6.9c.6-.4.6-1.2 0-1.6L9.6 4.3C8.9 3.8 8 4.3 8 5.1z"/></svg><span data-i18n="web">Play in browser</span></a>
+              <span class="status" data-i18n="soon">Coming soon to the App Store</span>
+              <a class="privacy" href="https://kulykandrii.github.io/mad-dam-privacy/" data-i18n="privacy">Privacy</a>
             </div>
           </div>
         </article>
