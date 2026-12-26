@@ -127,9 +127,44 @@
     }
   };
 
+  // Rewarded videos on the studio's site (Google AdSense H5 Games Ads, Ad Placement API), only when the player asks.
+  // Off until the studio has an approved publisher id to put here. Every player is served as a child: the page asks for
+  // child-directed ads. ?adtest=1 on this computer shows Google's test ads.
+  var AD_CLIENT = "";
+  var adTest = local && !!query.get("adtest");
+  var unityGame = null;
+  window.akAds = {
+    on: (site && !!AD_CLIENT) || adTest,
+    show: function () {
+      var viewed = false;
+      var send = function (method, value) { if (unityGame) unityGame.SendMessage("Ads", method, value); };
+      window.adBreak({
+        type: "reward",
+        name: "offer",
+        beforeAd: function () { send("WebAdStarted"); },
+        beforeReward: function (showAd) { showAd(); },   // the player has already tapped the offer in the game
+        adViewed: function () { viewed = true; },
+        adBreakDone: function () { send("WebAdDone", viewed ? "1" : "0"); }
+      });
+    }
+  };
+  if (window.akAds.on) {
+    window.adsbygoogle = window.adsbygoogle || [];
+    window.adBreak = window.adConfig = function (o) { window.adsbygoogle.push(o); };
+    var ads = document.createElement("script");
+    ads.async = true;
+    ads.crossOrigin = "anonymous";
+    ads.setAttribute("data-ad-client", AD_CLIENT || "ca-pub-123456789");
+    ads.setAttribute("data-tag-for-child-directed-treatment", "1");
+    if (adTest) ads.setAttribute("data-adbreak-test", "on");
+    ads.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + (AD_CLIENT || "ca-pub-123456789");
+    document.head.appendChild(ads);
+    window.adConfig({ preloadAdBreaks: "on", sound: "on" });
+  }
+
   // Every build has its own address for its files (WebBuild writes the mark): a browser may still keep an older one's, and
   // code of one build cannot read another's data.
-  var BUILD = "70fa99616e";
+  var BUILD = "533208d455";
 
   function startGame() {
     var build = "Build/", mark = "?v=" + BUILD;
@@ -142,12 +177,13 @@
         streamingAssetsUrl: "StreamingAssets",
         companyName: "a.k.soft",
         productName: "Echo Climb",
-        productVersion: "1.2.0"
+        productVersion: "1.3.0"
       };
       var canvas = document.getElementById("game");
       return createUnityInstance(canvas, config, function (p) {
         document.getElementById("fill").style.width = Math.round(p * 100) + "%";
       }).then(function (unity) {
+        unityGame = unity;
         if (local) window.unityInstance = unity;   // for checks
         document.getElementById("fill").style.width = "100%";
         document.getElementById("cover").className = "gone";
