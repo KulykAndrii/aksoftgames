@@ -20,3 +20,7 @@ The page speaks 14 languages. The English is `index.html` itself; the 13 others 
 picker in the bar keeps the visitor's choice in the browser; with none, the page follows the browser's own languages,
 and Russian or Belarusian gives English (a studio rule). Google Play links get `&hl=` for the language; the App Store
 follows the visitor's own settings. A new line of text needs its mark and its 13 translations, or it stays English.
+
+The same page is the root of the domain, https://kulykandrii.github.io/ (repo `kulykandrii.github.io`, which also holds
+`ads.txt` for AdSense). After a change to `index.html`, run `python3 ../kulykandrii.github.io/sync.py` and commit that
+repo too, or the two pages drift apart.
