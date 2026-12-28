@@ -52,7 +52,9 @@
   var query = new URLSearchParams(location.search);
 
   // Page views on the studio's own site (Cloudflare Web Analytics: no cookies, no personal data).
-  if (site) {
+  var nocount = false;
+  try { nocount = !!localStorage.getItem("ak.nocount"); } catch (e) {}
+  if (site && !nocount) {
     var beacon = document.createElement("script");
     beacon.defer = true;
     beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";

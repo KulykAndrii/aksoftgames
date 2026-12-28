@@ -24,3 +24,6 @@ follows the visitor's own settings. A new line of text needs its mark and its 13
 The same page is the root of the domain, https://kulykandrii.github.io/ (repo `kulykandrii.github.io`, which also holds
 `ads.txt` for AdSense). After a change to `index.html`, run `python3 ../kulykandrii.github.io/sync.py` and commit that
 repo too, or the two pages drift apart.
+
+Our own browsers are left out of the visit counts: open the site once with `?count=off` (`?count=on` undoes it). A new
+web build in `play/` brings back the plain counter, so run `python3 nocount.py` after copying one in.
